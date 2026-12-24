@@ -83,7 +83,7 @@ nav ul a{display:block;padding:12px 10px;font-size:17px}
 .app{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.5vw,40px);margin-top:28px}
 @media(min-width:860px){.app{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);align-items:center}}
 .tag{display:inline-block;background:#ffe1dc;color:#a8321f;font-weight:600;font-size:13.5px;padding:4px 10px;border-radius:999px;margin-bottom:12px}
-.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 22px}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 22px}
 .spec div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--mut)}
 .spec b{display:block;color:var(--ink);font-size:16px}
 .app .btn.ghost{color:var(--teal);border-color:var(--teal)}
@@ -113,6 +113,7 @@ nav ul a{display:block;padding:12px 10px;font-size:17px}
 .mhb-art svg{display:block;width:100%;height:auto}
 .soon-h{margin:40px 0 4px;font-size:clamp(22px,2.6vw,28px)}
 .soon{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:18px}
+@media(min-width:900px){.soon{grid-template-columns:repeat(6,minmax(0,1fr))}.soon article{grid-column:span 2}.soon article:nth-child(n+4){grid-column:span 3}}
 .soon article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .soon .top{display:flex;align-items:center;gap:12px}
 .soon h4{margin:0;font:700 18px/1.2 Outfit,sans-serif;color:var(--ink)}
@@ -148,6 +149,9 @@ nav ul a{display:block;padding:12px 10px;font-size:17px}
 .tl li{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.18)}
 .tl b{font-family:Outfit,sans-serif;color:#ffb3a6;font-size:17px}
 .tl span{color:#f4ede0}
+.founder .hl{display:block;color:var(--coral)}
+.now h3{color:#fff;font-size:22px;margin-bottom:14px}
+@media(min-width:900px){.now{padding-top:90px}}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .lk{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid rgba(255,255,255,.55);text-decoration:none;color:#fff;font-weight:600;font-size:15px}
 .lk:hover{background:rgba(244,237,224,.1)}
@@ -367,20 +371,24 @@ footer p{margin:0}
   <div class="in">
     <div>
       <div class="mono" aria-hidden="true">CH</div>
-      <h2>Hi, I'm Chaidir.</h2>
-      <p>I'm the founder of Serendipity. I'm easy-going in person, serious about ideas, and I always have a few too many of them. The good ones become apps.</p>
-      <p>What fascinates me is a simple question: why do we start good habits, and what helps us keep them? Every app here is one small attempt at an answer. I design the rules and the experience, and AI tools help me write the code.</p>
+      <h2>Hi, I'm Chaidir. <span class="hl">I make things happen.</span></h2>
+      <p>Ideas are the easy part, and I always have a few too many. What I love is what comes next: choosing one, building it, and putting it in people's hands.</p>
+      <p>That is how every app here begins. I design the rules and the experience, AI tools help me write the code, and the people who use it show me what to improve.</p>
       <div class="links">
         <a class="lk" href="https://www.linkedin.com/in/chaidir-hasibuan">LinkedIn</a>
         <a class="lk" href="https://github.com/ChaidirHasibuan">GitHub</a>
       </div>
     </div>
-    <ul class="tl" aria-label="What Chaidir is doing now">
-      <li><b>Building</b><span>Small apps that people can use every day</span></li>
-      <li><b>Researching</b><span>How to catch payment fraud faster</span></li>
-      <li><b>Learning</b><span>Python, one small exercise at a time</span></li>
-      <li><b>Off duty</b><span>Football, always football</span></li>
-    </ul>
+    <div class="now">
+      <h3>What I'm up to right now</h3>
+      <ul class="tl">
+        <li><b>Building</b><span>Small apps that people can use every day</span></li>
+        <li><b>Researching</b><span>How to catch payment fraud faster</span></li>
+        <li><b>Learning</b><span>Python, one small exercise at a time</span></li>
+        <li><b>Asking</b><span>What helps a good habit last?</span></li>
+        <li><b>Off duty</b><span>Football, always football</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
