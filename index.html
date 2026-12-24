@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serendipity AI Ventures</title>
+<meta name="description" content="Serendipity AI Ventures builds small, friendly apps for everyday life. One clear job each, a few right features and honest rules.">
+<meta property="og:title" content="Serendipity AI Ventures">
+<meta property="og:description" content="Good days start small. So do our apps.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 rx=%2226%22 fill=%22%2314213D%22/%3E%3Crect x=%2232.5%22 y=%227%22 width=%2217%22 height=%2217%22 rx=%224.5%22 fill=%22%23F4EDE0%22/%3E%3Crect x=%2254%22 y=%227%22 width=%2217%22 height=%2217%22 rx=%224.5%22 fill=%22%23F4EDE0%22/%3E%3Crect x=%2275.5%22 y=%227%22 width=%2217%22 height=%2217%22 rx=%224.5%22 fill=%22%23FF6B5B%22/%3E%3Crect x=%2232.5%22 y=%2228.5%22 width=%2217%22 height=%2217%22 rx=%224.5%22 fill=%22%23F4EDE0%22/%3E%3Crect x=%2232.5%22 y=%2250%22 width=%2217%22 height=%2217%22 rx=%224.5%22 fill=%22%23F4EDE0%22/%3E%3Crect x=%2254%22 y=%2250%22 width=%2217%22 height=%2217%22 rx=%224.5%22 fill=%22%23F4EDE0%22/%3E%3Crect x=%2275.5%22 y=%2250%22 width=%2217%22 height=%2217%22 rx=%224.5%22 fill=%22%23F4EDE0%22/%3E%3Crect x=%2275.5%22 y=%2271.5%22 width=%2217%22 height=%2217%22 rx=%224.5%22 fill=%22%23F4EDE0%22/%3E%3Crect x=%2232.5%22 y=%2293%22 width=%2217%22 height=%2217%22 rx=%224.5%22 fill=%22%23F4EDE0%22/%3E%3Crect x=%2254%22 y=%2293%22 width=%2217%22 height=%2217%22 rx=%224.5%22 fill=%22%23F4EDE0%22/%3E%3Crect x=%2275.5%22 y=%2293%22 width=%2217%22 height=%2217%22 rx=%224.5%22 fill=%22%23F4EDE0%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#F6F7FB;--ink:#14213D;--mut:#4f5a72;
+--teal:#14213D;--teal2:#ECEFF6;--coral:#FF6B5B;--coral-d:#c8402c;
+--line:#dde2ec;--card:#ffffff;
+--glow:radial-gradient(55% 65% at 88% 12%,rgba(255,107,91,.42),transparent 62%),radial-gradient(45% 55% at 0% 100%,rgba(255,107,91,.20),transparent 70%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;line-height:1.08;margin:0 0 14px}
+h1{font-size:clamp(34px,5.6vw,54px);font-weight:800;letter-spacing:-.015em}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:700;line-height:1.25;margin-bottom:8px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.mut{color:var(--mut)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--teal);color:#fff;padding:12px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Outfit,sans-serif;font-weight:700;font-size:19px;color:#fff}
+.logo svg{width:34px;height:34px}
+.logo small{display:block;font:500 12px/1.1 Inter,sans-serif;opacity:.75}
+nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:#fff;opacity:.88;padding:10px 10px;border-radius:8px;font-size:15px;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{opacity:1;background:rgba(255,255,255,.12)}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.menu-btn svg{width:20px;height:20px}
+.menu-btn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+@media(max-width:720px){
+.menu-btn{display:inline-flex}
+nav ul{display:none;width:100%;flex-direction:column;gap:2px;padding:6px 0 4px;border-top:1px solid rgba(255,255,255,.15)}
+nav.open ul{display:flex}
+nav ul a{display:block;padding:12px 10px;font-size:17px}
+}
+
+/* hero */
+.hero{background:var(--glow),linear-gradient(rgba(244,237,224,.055) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(244,237,224,.055) 1px,transparent 1px) 0 0/36px 36px,var(--teal);color:#fff}
+.hero .in{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero .in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#e4dccd}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:var(--coral);color:#1b0f0c;font-weight:700;text-decoration:none;border:2px solid var(--coral)}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,nav a:focus-visible,.lk:focus-visible{outline:3px solid #ffc9c1;outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0;list-style:none;font-size:15px;color:#cfc6b6}
+.facts b{display:block;color:#fff;font-family:Outfit,sans-serif;font-size:20px}
+.art{border-radius:22px;overflow:hidden}
+.first{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-12px 0 18px;color:#F4EDE0;text-decoration:none;font-size:15px}
+.first b{color:#F2A93B}
+.first:hover{text-decoration:underline}
+
+/* about */
+.about .in{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.about .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.words{display:grid;gap:12px}
+.word{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.word b{font-family:Outfit,sans-serif;font-size:22px;color:var(--coral-d)}
+@media(max-width:480px){.word{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* apps */
+.apps{background:var(--teal2)}
+.app{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.5vw,40px);margin-top:28px}
+@media(min-width:860px){.app{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);align-items:center}}
+.tag{display:inline-block;background:#ffe1dc;color:#a8321f;font-weight:600;font-size:13.5px;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 22px}
+.spec div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--mut)}
+.spec b{display:block;color:var(--ink);font-size:16px}
+.app .btn.ghost{color:var(--teal);border-color:var(--teal)}
+.phone{max-width:280px;margin:0 auto}
+/* Subuh Kamu card keeps its own dawn character */
+.app.sk{background:linear-gradient(165deg,#14213D 0%,#23284f 55%,#3a3a63 100%);border:none;color:#fff}
+.app.sk p{color:#e4dccd}
+.app.sk .tag{background:#F2A93B;color:#14213D}
+.app.sk .spec div{border-color:rgba(255,255,255,.18);color:#cfd5e3}
+.app.sk .spec b{color:#fff}
+.app.sk .btn{background:#F2A93B;border-color:#F2A93B;color:#14213D}
+.app.sk .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.skart{border-radius:18px;overflow:hidden}
+.ico{position:relative;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:800 18px Outfit,sans-serif;flex:none;overflow:hidden}
+.ico img{width:100%;height:100%;object-fit:cover;display:block}
+.app .ico{width:72px;height:72px;border-radius:20px;font-size:22px}
+.mhb-head,.app-head{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.mhb-head h3,.app-head h3{margin:0}
+.app.mhb{background:linear-gradient(165deg,#FF8A3D 0%,#FF9F57 55%,#FFB878 100%);border:none;color:#14213D}
+.app.mhb p{color:#2b1a12}
+.mhb .tag{background:#FFF6EC;color:#a8321f;margin-bottom:6px}
+.app.mhb .spec div{border-color:rgba(20,33,61,.22);background:rgba(255,246,236,.35);color:#3a2418}
+.app.mhb .spec b{color:#14213D}
+.app.mhb .btn{background:#14213D;border-color:#14213D;color:#fff}
+.app.mhb .btn.ghost{background:transparent;color:#14213D;border-color:#14213D}
+.mhb-art{border-radius:18px;overflow:hidden;background:#FFF6EC}
+.mhb-art svg{display:block;width:100%;height:auto}
+.soon-h{margin:40px 0 4px;font-size:clamp(22px,2.6vw,28px)}
+.soon{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:18px}
+.soon article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.soon .top{display:flex;align-items:center;gap:12px}
+.soon h4{margin:0;font:700 18px/1.2 Outfit,sans-serif;color:var(--ink)}
+.soon .when{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--teal2);color:var(--ink);margin-top:4px}
+.soon .when.date{background:#ffe1dc;color:#a8321f}
+.soon p{margin:0;color:var(--mut);font-size:15px}
+.soon article.lab{border-style:dashed}
+/* contrast header bands for app icons */
+.ico{box-shadow:0 0 0 3px rgba(255,255,255,.92),0 6px 14px rgba(10,16,32,.28)}
+.mhb-head,.app-head{padding:14px 16px;border-radius:18px;margin:4px 0 16px}
+.app.sk .app-head{background:#F4EDE0}
+.app.sk .app-head h3{color:#14213D}
+.app.mhb .mhb-head{background:#14213D}
+.app.mhb .mhb-head h3{color:#fff}
+.soon .top{margin:-20px -20px 6px;padding:16px 20px;background:#14213D;border-radius:17px 17px 0 0}
+.soon h4{color:#fff}
+.soon .when{background:#ECEFF6;color:#14213D}
+.soon .when.date{background:#FF6B5B;color:#14213D}
+.next{margin-top:22px;padding:18px 22px;border:2px dashed var(--line);border-radius:18px;color:var(--mut)}
+
+/* principles */
+.prin{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:26px}
+.prin div{padding-top:18px;border-top:3px solid var(--coral)}
+.prin p{color:var(--mut);margin:0}
+
+/* founder */
+.founder{background:radial-gradient(50% 60% at 100% 0%,rgba(255,107,91,.30),transparent 65%),var(--teal);color:#fff}
+.founder .in{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.founder .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.founder p{color:#e4dccd}
+.mono{width:72px;height:72px;border-radius:50%;background:var(--coral);color:#1b0f0c;display:grid;place-items:center;font:800 26px Outfit,sans-serif;margin-bottom:18px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.18)}
+.tl b{font-family:Outfit,sans-serif;color:#ffb3a6;font-size:17px}
+.tl span{color:#f4ede0}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.lk{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid rgba(255,255,255,.55);text-decoration:none;color:#fff;font-weight:600;font-size:15px}
+.lk:hover{background:rgba(244,237,224,.1)}
+
+/* contact */
+.contact .grid{display:grid;gap:14px;grid-template-columns:minmax(0,420px);margin-top:24px}
+.ct{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card)}
+.ct:hover{border-color:var(--coral)}
+.ct:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ct small{display:block;color:var(--mut);font-size:14px}
+.ct b{font-size:17px;overflow-wrap:anywhere}
+
+footer{background:#0c1528;color:#b8bfcf;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer p{margin:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="Serendipity AI Ventures, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10.1" y="3" width="5.6" height="5.6" rx="1.6" fill="#F4EDE0"/><rect x="17.2" y="3" width="5.6" height="5.6" rx="1.6" fill="#F4EDE0"/><rect x="24.3" y="3" width="5.6" height="5.6" rx="1.6" fill="#FF6B5B"/><rect x="10.1" y="10.1" width="5.6" height="5.6" rx="1.6" fill="#F4EDE0"/><rect x="10.1" y="17.2" width="5.6" height="5.6" rx="1.6" fill="#F4EDE0"/><rect x="17.2" y="17.2" width="5.6" height="5.6" rx="1.6" fill="#F4EDE0"/><rect x="24.3" y="17.2" width="5.6" height="5.6" rx="1.6" fill="#F4EDE0"/><rect x="24.3" y="24.3" width="5.6" height="5.6" rx="1.6" fill="#F4EDE0"/><rect x="10.1" y="31.4" width="5.6" height="5.6" rx="1.6" fill="#F4EDE0"/><rect x="17.2" y="31.4" width="5.6" height="5.6" rx="1.6" fill="#F4EDE0"/><rect x="24.3" y="31.4" width="5.6" height="5.6" rx="1.6" fill="#F4EDE0"/></svg>
+      <span>Serendipity<small>AI Ventures</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Menu</button>
+    <ul id="site-menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#how">How we build</a></li>
+      <li><a href="#founder">Founder</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="in">
+    <div>
+      <h1>Good days start small. So do our apps.</h1>
+      <p class="lead">We build small, friendly apps for real life: waking up for the dawn prayer, following a baby's first kicks, and other moments worth keeping. Each app does one job, and does it with care.</p>
+      <div class="btns">
+        <a class="btn" href="#apps">Meet the apps</a>
+        <a class="btn ghost" href="#contact">Say hello</a>
+      </div>
+      <a class="first" href="#subuh-kamu">Start with our first: <b>Subuh Kamu</b> <span aria-hidden="true">&rarr;</span></a>
+      <ul class="facts">
+        <li><b>2 apps</b>live today</li>
+        <li><b>5 more</b>on the way</li>
+        <li><b>1 job</b>for each app</li>
+      </ul>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 560 440" role="img" aria-label="The Serendipity tile S logo in a soft coral spotlight"><defs><radialGradient id="g2"><stop offset="0" stop-color="#FF6B5B" stop-opacity=".35"/><stop offset="1" stop-color="#FF6B5B" stop-opacity="0"/></radialGradient></defs><circle cx="280" cy="220" r="190" fill="url(#g2)"/><circle cx="280" cy="220" r="150" fill="none" stroke="#F4EDE0" stroke-opacity=".08" stroke-width="2"/><circle cx="280" cy="220" r="110" fill="none" stroke="#F4EDE0" stroke-opacity=".1" stroke-width="2"/>
+<circle cx="336" cy="108" r="44" fill="#FF6B5B" opacity=".22"/>
+<rect x="202" y="86" width="44" height="44" rx="12" fill="#F4EDE0"/><rect x="258" y="86" width="44" height="44" rx="12" fill="#F4EDE0"/><rect x="314" y="86" width="44" height="44" rx="12" fill="#FF6B5B"/><rect x="202" y="142" width="44" height="44" rx="12" fill="#F4EDE0"/><rect x="202" y="198" width="44" height="44" rx="12" fill="#F4EDE0"/><rect x="258" y="198" width="44" height="44" rx="12" fill="#F4EDE0"/><rect x="314" y="198" width="44" height="44" rx="12" fill="#F4EDE0"/><rect x="314" y="254" width="44" height="44" rx="12" fill="#F4EDE0"/><rect x="202" y="310" width="44" height="44" rx="12" fill="#F4EDE0"/><rect x="258" y="310" width="44" height="44" rx="12" fill="#F4EDE0"/><rect x="314" y="310" width="44" height="44" rx="12" fill="#F4EDE0"/></svg>
+    </div>
+  </div>
+</header>
+
+<section class="about band" id="about">
+  <div class="in">
+    <div>
+      <h2>Named after good surprises</h2>
+      <p>Serendipity is finding something good when you were not looking for it. That is how we want our apps to feel: you open one for a small reason, and it quietly makes your day better.</p>
+      <p class="mut">We begin with a problem people really have. Then we build the smallest app that helps, try it with real people, and keep improving it.</p>
+    </div>
+    <div class="words">
+      <div class="word"><b>Serendipity</b><span>The happy accident. Something good you did not see coming.</span></div>
+      <div class="word"><b>Gaudium</b><span>Latin for joy. An app should feel light, not like another chore.</span></div>
+      <div class="word"><b>Prospera</b><span>From the Latin for flourishing. Small wins, repeated, grow into something big.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="apps band" id="apps">
+  <div class="in">
+    <h2>Our apps</h2>
+    <p class="mut">Two are ready to use today. Both open in your phone browser, with nothing to install.</p>
+
+    <article class="app sk" id="subuh-kamu">
+      <div>
+        <span class="tag">Live since 25 November 2026</span>
+        <div class="app-head"><div class="ico" aria-hidden="true"><img src="icons/subuh.png" alt="" width="72" height="72"></div><h3 style="font-size:clamp(26px,3vw,34px)">Subuh Kamu</h3></div>
+        <p><i>"Berawal dari Subuh, berubah bareng kamu."</i> (It starts at dawn, and changes along with you.)</p>
+        <p>For everyone who has promised to wake up for the dawn prayer, then met the snooze button. Keep one morning and one lantern lights up. Keep going for 30. A reminder helps you prepare the night before, a friend can wake you, and one missed day does not send you back to zero.</p>
+        <div class="spec">
+          <div><b>Rp69.000</b>one-time, no subscription</div>
+          <div><b>Rp119.000</b>for two accounts</div>
+          <div><b>No install</b>opens in the phone browser</div>
+          <div><b>Bahasa Indonesia</b>prayer times for 514 regencies and cities</div>
+        </div>
+        <div class="btns" style="margin-bottom:0">
+          <a class="btn" href="https://serendipity.orderhero.id/page/subuh-kamu">See Subuh Kamu</a>
+        </div>
+      </div>
+      <div class="skart">
+      <svg viewBox="0 0 560 440" role="img" aria-label="Subuh Kamu: sunrise over hills, with a phone showing a row of lanterns, one lit for each morning kept">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14213D"/><stop offset=".55" stop-color="#3a3a63"/><stop offset="1" stop-color="#ff9a85"/></linearGradient>
+          <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#FF6B5B"/></linearGradient>
+          <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16264f"/><stop offset="1" stop-color="#0f1b3d"/></linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="560" height="440" fill="url(#sky)"/>
+        <circle cx="300" cy="290" r="150" fill="#ffd9a8" opacity=".18"/>
+        <circle cx="300" cy="300" r="92" fill="url(#sun)"/>
+        <g fill="#ffffff" opacity=".55"><circle cx="70" cy="60" r="1.6"/><circle cx="150" cy="36" r="1.2"/><circle cx="460" cy="48" r="1.6"/><circle cx="510" cy="110" r="1.1"/><circle cx="40" cy="140" r="1.1"/></g>
+        <path d="M0 300C90 250 170 262 250 292S420 330 560 270V440H0Z" fill="#4a4870" opacity=".8"/>
+        <path d="M0 340C120 300 220 320 330 345S480 360 560 320V440H0Z" fill="#2a3456"/>
+        <path d="M0 380C140 356 260 372 380 392S500 400 560 386V440H0Z" fill="#14213D"/>
+        <ellipse cx="402" cy="414" rx="86" ry="10" fill="#0a1222" opacity=".6"/>
+        <g transform="translate(330 120) rotate(6)">
+          <rect x="0" y="0" width="150" height="290" rx="24" fill="#0b1426"/>
+          <rect x="3" y="3" width="144" height="284" rx="21" fill="#26334f"/>
+          <rect x="9" y="10" width="132" height="270" rx="16" fill="url(#scr)"/>
+          <rect x="58" y="16" width="34" height="5" rx="2.5" fill="#0b1426"/>
+          <text x="75" y="48" text-anchor="middle" font-family="Outfit,sans-serif" font-size="12" font-weight="700" fill="#FFF6E5">Lantern 7 of 30</text>
+          <circle cx="75" cy="92" r="34" fill="url(#glow)"/>
+          <path d="M66 74h18l-2 5h-14Z" fill="#E8C46A"/>
+          <rect x="63" y="79" width="24" height="30" rx="8" fill="#F2A93B"/>
+          <rect x="68" y="84" width="14" height="20" rx="5" fill="#ffe7a8"/>
+          <path d="M66 109h18l-3 5h-12Z" fill="#E8C46A"/>
+          <g id="dots"></g>
+          <rect x="24" y="236" width="102" height="26" rx="9" fill="#F2A93B"/>
+          <text x="75" y="253" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#0F1B3D">Light today's lantern</text>
+        </g>
+      </svg>
+      </div>
+    </article>
+
+    <article class="app mhb" id="my-happy-baby">
+      <div>
+        <span class="tag">New</span>
+        <div class="mhb-head"><div class="ico" aria-hidden="true"><img src="icons/mhb.png" alt="" width="72" height="72"></div><h3 style="font-size:clamp(26px,3vw,34px)">My Happy Baby</h3></div>
+        <p>From the first kicks to the first months at home. Mum and Dad share one timeline, so both know when the baby last moved, ate or slept, without asking "did you write it down?" at 3 a.m.</p>
+        <div class="spec">
+          <div><b>3-day free trial</b>plus 4 bonus days when Dad joins</div>
+          <div><b>Rp99.000</b>family package, one-time</div>
+          <div><b>2 accounts</b>Mum and Dad on one timeline</div>
+          <div><b>No install</b>opens in the phone browser</div>
+        </div>
+        <div class="btns" style="margin-bottom:0">
+          <a class="btn" href="https://serendipity.orderhero.id/page/app-my-happy-baby">Try My Happy Baby</a>
+        </div>
+      </div>
+      <div class="mhb-art">
+        <svg viewBox="0 0 560 440" role="img" aria-label="My Happy Baby: a soft moon and stars over a baby's mobile, with a timeline of small moments">
+          <rect width="560" height="440" fill="#FFF6EC"/>
+          <circle cx="430" cy="110" r="120" fill="#F7C5B5" opacity=".35"/>
+          <path d="M455 70a56 56 0 1 0 40 92 46 46 0 1 1-40-92Z" fill="#F2A93B" opacity=".9"/>
+          <g fill="#FF6B5B" opacity=".55"><circle cx="350" cy="60" r="4"/><circle cx="520" cy="210" r="3"/><circle cx="300" cy="140" r="3"/></g>
+          <path d="M120 40h220" stroke="#14213D" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+          <g stroke="#14213D" stroke-width="2" opacity=".45"><path d="M160 40v60"/><path d="M230 40v90"/><path d="M300 40v50"/></g>
+          <circle cx="160" cy="112" r="16" fill="#F7C5B5"/><path d="M230 132l14 26h-28Z" fill="#8FD3F4"/><path d="M300 92a14 14 0 1 1 0 28 14 14 0 1 1 0-28" fill="#F2A93B"/>
+          <rect x="60" y="210" width="440" height="190" rx="22" fill="#ffffff"/>
+          <g font-family="Inter,sans-serif" font-size="15" fill="#14213D">
+            <circle cx="98" cy="252" r="9" fill="#FF6B5B"/><text x="120" y="257">Baby kicks noted</text>
+            <circle cx="98" cy="300" r="9" fill="#F2A93B"/><text x="120" y="305">Feeding, left side</text>
+            <circle cx="98" cy="348" r="9" fill="#8FD3F4"/><text x="120" y="353">Nap time</text>
+          </g>
+          <path d="M98 262v28M98 310v28" stroke="#dde2ec" stroke-width="2"/>
+        </svg>
+      </div>
+    </article>
+
+    <h3 class="soon-h">Coming next</h3>
+    <p class="mut">Some are being tested, some are still on the workbench. Each one opens when it is ready, not before.</p>
+    <div class="soon">
+      <article id="ramadhan-kamu"><div class="top"><div class="ico" style="background:#0B4F5C;color:#F4EDE0" aria-hidden="true">RK</div><div><h4>Ramadhan Kamu</h4><span class="when date">Opens 20 January 2027</span></div></div>
+        <p>Remember the Ramadan diary from school? It is back, on your phone, for grown-ups and families. Fill in each day and watch your ketupat (woven rice cake) level up.</p></article>
+      <article id="mind-the-gap"><div class="top"><div class="ico" style="background:#0b0b0c;color:#ffffff" aria-hidden="true">MG</div><div><h4>Mind the Gap</h4><span class="when">Coming soon</span></div></div>
+        <p>Your IELTS mistakes, turned into a one-minute daily drill. Because the fastest way forward is often the mistake you keep making.</p></article>
+      <article id="dompet-galak"><div class="top"><div class="ico" style="background:#ffe45c" aria-hidden="true"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#e9c9a0" stroke="#2b2418" stroke-width="2"/><path d="M12 28 Q32 6 52 28" fill="#2b2418"/><circle cx="24" cy="32" r="6" fill="none" stroke="#2b2418" stroke-width="2"/><circle cx="40" cy="32" r="6" fill="none" stroke="#2b2418" stroke-width="2"/><line x1="30" y1="32" x2="34" y2="32" stroke="#2b2418" stroke-width="2"/><path d="M20 26 L28 28 M44 26 L36 28" stroke="#2b2418" stroke-width="2.5"/><path d="M22 44 Q27 40 32 43 Q37 40 42 44 Q37 47 32 45 Q27 47 22 44Z" fill="#2b2418"/></svg></div><div><h4>Dompet Galak</h4><span class="when">Coming soon</span></div></div>
+        <p>The strictest savings buddy you will ever like. Save a little each day, collect 30 coins in a row, and try not to disappoint Pak Galak (Mr Grumpy).</p></article>
+      <article id="teman-ngaji"><div class="top"><div class="ico" aria-hidden="true"><img src="icons/ngaji.png" alt="" width="56" height="56"></div><div><h4>Teman Ngaji</h4><span class="when">Coming soon</span></div></div>
+        <p>Read a little Quran every day and check in with your teacher, just like the neighbourhood classes many of us grew up with.</p></article>
+      <article class="lab" id="gerakanmu"><div class="top"><div class="ico" style="background:#0b0b0c;color:#FF7A1A;box-shadow:inset 0 0 0 2px #FF7A1A" aria-hidden="true">G</div><div><h4>Geraka(n)mu</h4><span class="when">In the works</span></div></div>
+        <p>Move a little more, every day. Workouts, walks, water and sleep in one simple log.</p></article>
+    </div>
+
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="in">
+    <h2>How we build</h2>
+    <p class="mut">Four promises behind every app.</p>
+    <div class="prin">
+      <div><h3>Rules first, AI where it helps</h3><p>The important parts run on clear rules, so your app behaves the same way every day. AI joins only when it makes things better.</p></div>
+      <div><h3>Fewer features, better ones</h3><p>If a feature does not solve the real problem, it does not get in. Your attention is worth more than a long menu.</p></div>
+      <div><h3>Honest by design</h3><p>No fake countdowns and no invented reviews. You cannot even light a lantern in Subuh Kamu before dawn begins.</p></div>
+      <div><h3>Your data stays yours</h3><p>We keep only what the app needs, we never sell it, and you can ask us to delete it at any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="founder band" id="founder">
+  <div class="in">
+    <div>
+      <div class="mono" aria-hidden="true">CH</div>
+      <h2>Hi, I'm Chaidir.</h2>
+      <p>I'm the founder of Serendipity. I'm easy-going in person, serious about ideas, and I always have a few too many of them. The good ones become apps.</p>
+      <p>What fascinates me is a simple question: why do we start good habits, and what helps us keep them? Every app here is one small attempt at an answer. I design the rules and the experience, and AI tools help me write the code.</p>
+      <div class="links">
+        <a class="lk" href="https://www.linkedin.com/in/chaidir-hasibuan">LinkedIn</a>
+        <a class="lk" href="https://github.com/ChaidirHasibuan">GitHub</a>
+      </div>
+    </div>
+    <ul class="tl" aria-label="What Chaidir is doing now">
+      <li><b>Building</b><span>Small apps that people can use every day</span></li>
+      <li><b>Researching</b><span>How to catch payment fraud faster</span></li>
+      <li><b>Learning</b><span>Python, one small exercise at a time</span></li>
+      <li><b>Off duty</b><span>Football, always football</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="in">
+    <h2>Say hello</h2>
+    <p class="mut">A question, an idea, or a problem you wish an app could solve? Send us an email.</p>
+    <div class="grid">
+      <a class="ct" href="mailto:serendipitygp1@gmail.com"><small>Email</small><b>serendipitygp1@gmail.com</b></a>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="in">
+    <p>PT Serendipity Gaudium Prospera · Indonesia</p>
+    <p>© 2026 Serendipity AI Ventures</p>
+  </div>
+</footer>
+
+<script>
+(function(){var n=document.querySelector('nav'),b=n.querySelector('.menu-btn');
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(){set(!n.classList.contains('open'))});
+n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();
+
+{
+  const lit=7;
+  const mk=(n,cols,x0,y0,gap,r)=>Array.from({length:n},(_,i)=>{
+    const x=x0+(i%cols)*gap, y=y0+Math.floor(i/cols)*gap, on=i<lit;
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${on?'#F2A93B':'#2b3c6e'}"/>`+(on?`<circle cx="${x}" cy="${y}" r="${r*.45}" fill="#ffe7a8"/>`:'');
+  }).join('');
+    document.getElementById('dots').innerHTML=mk(30,6,30,148,18,6);
+}
+</script>
+</body>
+</html>
