@@ -163,6 +163,21 @@ footer{background:#0c1528;color:#b8bfcf;font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 footer p{margin:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* motion: only when .mo is set (script on, visitor allows motion) */
+@keyframes pop{0%{opacity:0;transform:scale(.3) translateY(-14px)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes breathe{50%{opacity:.5;transform:scale(1.18)}}
+@keyframes rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes light{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+.mo .art rect,.mo .art circle,.mo .mhb-art svg>path,.lit{transform-box:fill-box;transform-origin:center}
+.mo .art rect{animation:pop .55s cubic-bezier(.2,.8,.3,1) both}
+.mo .art rect:nth-of-type(1){animation-delay:0.24s}.mo .art rect:nth-of-type(2){animation-delay:0.33s}.mo .art rect:nth-of-type(3){animation-delay:0.42s}.mo .art rect:nth-of-type(4){animation-delay:0.51s}.mo .art rect:nth-of-type(5){animation-delay:0.60s}.mo .art rect:nth-of-type(6){animation-delay:0.69s}.mo .art rect:nth-of-type(7){animation-delay:0.78s}.mo .art rect:nth-of-type(8){animation-delay:0.87s}.mo .art rect:nth-of-type(9){animation-delay:0.96s}.mo .art rect:nth-of-type(10){animation-delay:1.05s}.mo .art rect:nth-of-type(11){animation-delay:1.14s}
+.mo .art circle:nth-of-type(4){animation:breathe 3.6s ease-in-out 1.6s infinite}
+.mo .mhb-art svg>path:first-of-type{animation:rock 7s ease-in-out infinite}
+.mo .lit{opacity:0}
+.mo .sk.in .lit{animation:light .45s ease-out both}
+.mo .rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+.mo .rv.in{opacity:1;transform:none}
+.mo .btn{transition:transform .15s ease}.mo .btn:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -273,7 +288,7 @@ footer p{margin:0}
           <path d="M66 109h18l-3 5h-12Z" fill="#E8C46A"/>
           <g id="dots"></g>
           <rect x="24" y="236" width="102" height="26" rx="9" fill="#F2A93B"/>
-          <text x="75" y="253" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#0F1B3D">Light today's lantern</text>
+          <text x="75" y="253" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" font-weight="700" fill="#0F1B3D">Light today's lantern</text>
         </g>
       </svg>
       </div>
@@ -394,9 +409,18 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
   const lit=7;
   const mk=(n,cols,x0,y0,gap,r)=>Array.from({length:n},(_,i)=>{
     const x=x0+(i%cols)*gap, y=y0+Math.floor(i/cols)*gap, on=i<lit;
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${on?'#F2A93B':'#2b3c6e'}"/>`+(on?`<circle cx="${x}" cy="${y}" r="${r*.45}" fill="#ffe7a8"/>`:'');
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#2b3c6e"/>`+(on?`<g class="lit" style="animation-delay:${(.6+i*.22).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="${r}" fill="#F2A93B"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="#ffe7a8"/></g>`:'');
   }).join('');
     document.getElementById('dots').innerHTML=mk(30,6,30,148,18,6);
+}
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const items=[...document.querySelectorAll('section h2,.word,.app,.soon-h,.soon article,.prin>div,.tl li,.ct')];
+  items.forEach(e=>{e.classList.add('rv');
+    const i=[...e.parentElement.children].indexOf(e);
+    if(e.matches('.word,.soon article,.prin>div,.tl li'))e.style.transitionDelay=(i*.08)+'s'});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+  document.documentElement.classList.add('mo');
+  items.forEach(e=>io.observe(e));
 }
 </script>
 </body>
